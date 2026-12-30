@@ -1,0 +1,32 @@
+{
+  "id": "/madax-preview/",
+  "name": "MADAX · Mada AI",
+  "short_name": "MADAX",
+  "description": "Mada AI community proposal and node demo",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#101b24",
+  "background_color": "#101b24",
+  "icons": [
+    {
+      "src": "./assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

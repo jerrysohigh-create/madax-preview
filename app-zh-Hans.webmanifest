@@ -1,0 +1,32 @@
+{
+  "id": "/madax-preview/",
+  "name": "MADAX · Mada AI",
+  "short_name": "MADAX",
+  "description": "马达 AI 社群提案与节点演示",
+  "lang": "zh-Hans",
+  "start_url": "./zh-cn.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#101b24",
+  "background_color": "#101b24",
+  "icons": [
+    {
+      "src": "./assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
