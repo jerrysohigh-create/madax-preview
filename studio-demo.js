@@ -9,14 +9,19 @@ const demoStore = (() => {
   const unit = 10000, rate = '0.0100'
   let memory = false
   let state = { active:null, linked:[], orders:[] }
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(key))
-    if(saved && Array.isArray(saved.linked) && Array.isArray(saved.orders) && [null,...wallets].includes(saved.active) &&
-      saved.linked.every(w=>wallets.includes(w)) &&
-      saved.orders.every(o=>wallets.includes(o.owner)&&outcomes.includes(o.result)&&
-        Number.isInteger(o.qty)&&o.qty>0&&o.qty<=cap&&Number.isSafeInteger(o.time)&&o.time>0&&o.time<=Date.now()&&
-        /^MX-D[0-9]+$/.test(o.id))) state=saved
-  } catch { memory=true }
+  function reload(){
+    if(memory)return
+    try {
+      state = { active:null, linked:[], orders:[] }
+      const saved = JSON.parse(sessionStorage.getItem(key))
+      if(saved && Array.isArray(saved.linked) && Array.isArray(saved.orders) && [null,...wallets].includes(saved.active) &&
+        saved.linked.every(w=>wallets.includes(w)) &&
+        saved.orders.every(o=>wallets.includes(o.owner)&&outcomes.includes(o.result)&&
+          Number.isInteger(o.qty)&&o.qty>0&&o.qty<=cap&&Number.isSafeInteger(o.time)&&o.time>0&&o.time<=Date.now()&&
+          /^MX-D[0-9]+$/.test(o.id))) state=saved
+    } catch { memory=true }
+  }
+  reload()
   function save(){
     try {sessionStorage.setItem(key, JSON.stringify(state))}
     catch {memory=true}
@@ -56,5 +61,5 @@ const demoStore = (() => {
     save()
     return id
   }
-  return {snapshot,select,link,quote,submit}
+  return {reload,snapshot,select,link,quote,submit}
 })()

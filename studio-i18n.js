@@ -10,6 +10,7 @@ home|返回官网|返回官網|Back to site
 demo|节点演示|節點示範|Node demo
 account|个人中心|個人中心|My account
 sandbox|本地演示 · 无真实转账，记录仅限当前标签页。|本機示範 · 無真實轉帳，紀錄僅限目前分頁。|Local demo · No real wallet or transfers. Records clear when you close this tab.
+walletAction|连接钱包|連接錢包|Connect Wallet
 connect|模拟连接|模擬連接|Try wallet
 pick|选择模拟钱包|選擇模擬錢包|Choose a demo wallet
 pickInfo|预览 WalletConnect 连接后的界面。仅使用虚构身份，无需签名或输入助记词。|預覽 WalletConnect 連接後的介面。僅使用虛構身分，無須簽名或輸入助記詞。|Preview a WalletConnect session with fictional profiles. No signature or recovery phrase is needed.

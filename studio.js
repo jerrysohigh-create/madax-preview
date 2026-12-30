@@ -41,11 +41,14 @@ function popup(title,body){
   dialog.scrollTop=0
   dialog.querySelector('button').focus({preventScroll:true})
 }
-function wallet(s){
-  popup(s.active?t.switch:t.pick,`<p>${t.pickInfo}</p>
-    ${s.wallets.map((w,i)=>`<button class="choice" data-act="select" data-wallet="${w}"><img width="36" src="assets/Mada-Wallet.svg" alt="">${w}<span>${s.active===w?t.current:'→'}</span></button>`).join('')}
-    ${s.active?action('logout',t.disconnect,'secondary'):''}`)
-}
+function wallet(){window.MadaxWalletEntry.open()}
+window.addEventListener('madax:demo-wallet-changed',({detail})=>{
+  if(detail.before)qty=1
+  filter='all'
+  if(location.hash.startsWith('#order/'))location.hash='account'
+  render(false)
+  $('[data-act=next]:not(:disabled)')?.focus({preventScroll:true})
+})
 function bind(s){
   popup(t.bind,`<dl>${row(t.me,s.active)}${row(t.parent,s.parent)}</dl><p>${t.warning}</p>
     <label class="agree"><input type="checkbox" id="agree">${t.accept}</label>
@@ -125,7 +128,7 @@ function render(move=true){
   const [route,id]=location.hash.slice(1).split('/')
   const active=route==='account'||route==='order'
   $('#notice').textContent=s.memory?t.storage:t.sandbox
-  $('#wallet').textContent=s.active||t.connect
+  window.MadaxWalletEntry.setLabel(s.active)
   $('#nodes').setAttribute('aria-current',active?'false':'page')
   $('#profile').setAttribute('aria-current',active?'page':'false')
   document.title='MADAX · '+(route==='order'?t.order:active?t.account:t.demo)
@@ -141,15 +144,7 @@ document.addEventListener('click',e=>{
   const s=store.snapshot()
   switch(b.dataset.act){
     case 'close':dialog.close();break
-    case 'wallet':wallet(s);break
-    case 'logout':
-    case 'select':
-      if(s.active!==b.dataset.wallet){
-        if(s.active)qty=1
-        store.select(b.dataset.wallet||null);filter='all'
-        if(location.hash.startsWith('#order/'))location.hash='account'
-      }
-      dialog.close();render(false);$('[data-act=next]:not(:disabled)')?.focus({preventScroll:true});break
+    case 'wallet':wallet();break
     case 'minus':
     case 'plus':
       $('#qty').value=Math.max(1,Math.min(s.remaining,qty+(b.dataset.act==='plus'?1:-1)))
@@ -159,7 +154,7 @@ document.addEventListener('click',e=>{
       if($('#agree').checked){store.link();dialog.close();render(false);($('[data-act=next]')||$('#wallet')).focus({preventScroll:true})}break
     case 'next':
       refreshQuote()
-      if(!b.disabled){if(!s.active)wallet(s);else if(!s.linked)bind(s);else review(s)}
+      if(!b.disabled){if(!s.active)wallet();else if(!s.linked)bind(s);else review(s)}
       break
     case 'submit':{
       b.disabled=true
