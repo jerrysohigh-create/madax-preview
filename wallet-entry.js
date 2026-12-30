@@ -27,39 +27,92 @@
     demoStore.reload()
     setLabel(demoStore.snapshot().active)
   }
-  function show(){
-    const {active,wallets}=demoStore.snapshot()
-    dialog.innerHTML=`<div class="we-top"><strong>MADAX　 /　 DEMO</strong><button aria-label="${words.close}" data-act="close">×</button></div>
-      <h2 id="wallet-heading">${active?words.switch:words.pick}</h2>
+  const providers=Object.freeze([
+    ['metamask','MetaMask'],['binance','Binance Wallet'],['okx','OKX Wallet'],
+    ['tokenpocket','TokenPocket'],['walletconnect','WalletConnect'],['trust','Trust Wallet']
+  ].map(([id,name])=>Object.freeze({id,name})))
+  const source=isHome?'home':'studio'
+  const recentKey='madax.preview.provider.v1'
+  const lookup=id=>providers.find(p=>p.id===id)
+  let selected=null
+  function recent(){
+    try{return lookup(sessionStorage.getItem(recentKey))}catch{return null}
+  }
+  function request(type,extra={}){
+    return window.dispatchEvent(new CustomEvent('madax:wallet-'+type,{cancelable:true,
+      detail:{lang,source,setLabel,...extra}}))
+  }
+  const icon=(id,size=34)=>`<img width="${size}" height="${size}" src="assets/wallets/${id}.svg" alt="">`
+  const closeButton=()=>`<button class="we-close" aria-label="${words.close}" data-act="close">×</button>`
+  function show(focusId){
+    const {active}=demoStore.snapshot()
+    const last=recent()
+    selected=null
+    dialog.classList.remove('we-profile')
+    dialog.innerHTML=`${closeButton()}<div class="we-grid">
+      <div class="we-list"><div class="we-tag">MADAX · ${words.demoOnly}</div>
+      <h2 id="wallet-heading">${active?words.switch:words.walletAction}</h2>
       <p id="wallet-hint">${words.pickInfo}</p>
-      ${wallets.map(w=>`<button class="we-item" data-act="select" data-wallet="${w}"><img width="36" height="36" src="assets/Mada-Wallet.svg" alt="">${w}<span>${w===active?words.current:'→'}</span></button>`).join('')}
-      ${active?`<div class="we-actions"><a href="studio.html?lang=${lang}#account">${words.account} ↗</a><button data-act="logout">${words.disconnect}</button></div>`:''}`
-    dialog.showModal()
+      <div class="we-options" role="group" aria-label="${words.available}">
+        ${providers.map(({id,name})=>`<button class="we-item" data-provider="${id}">${icon(id)}${name}${last?.id===id?`<small>${active?words.current:words.recent}</small>`:''}</button>`).join('')}
+      </div>
+      ${active?`<div class="we-actions"><a href="studio.html?lang=${lang}#account">${words.account} ↗</a><button data-act="logout">${words.disconnect}</button></div>`:''}
+      </div>
+      <aside class="we-help">
+        <h3>${words.aboutWallet}</h3>
+        <div><img src="assets/Mada-Wallet.svg" alt="" width="46" height="46"><div><b>${words.identityTitle}</b><p>${words.identityHelp}</p></div></div>
+        <div><img src="assets/Mada-Orange.svg" alt="" width="46" height="46"><div><b>${words.controlTitle}</b><p>${words.controlHelp}</p></div></div>
+        <a href="${cfg.home}#risk">${words.risk} ↗</a>
+      </aside></div>`
+    if(!dialog.open)dialog.showModal()
     dialog.scrollTop=0
+    if(lookup(focusId))dialog.querySelector('[data-provider="'+focusId+'"]').focus({preventScroll:true})
+  }
+  function profiles(provider){
+    selected=provider
+    const {active,wallets}=demoStore.snapshot()
+    dialog.classList.add('we-profile')
+    dialog.innerHTML=`${closeButton()}<div class="we-list">
+      <button data-act="back" class="we-back">← ${words.backWallet}</button>
+      <div class="we-provider">${icon(provider.id,44)}${provider.name}</div>
+      <h2 id="wallet-heading">${words.demoAccount}</h2>
+      <p id="wallet-hint">${words.profileHelp}</p>
+      ${wallets.map(w=>`<button class="we-item" data-act="select" data-wallet="${w}">${w}<span>${w===active?words.current:'→'}</span></button>`).join('')}
+      <p class="we-note">${words.pickInfo}</p></div>`
+    dialog.scrollTop=0
+    dialog.querySelector('[data-act=back]').focus({preventScroll:true})
   }
   function open(){
-    if(dialog.open)return
-    // A host that owns the picker can claim the event synchronously.
-    const event=new CustomEvent('madax:wallet-request',{cancelable:true,
-      detail:{lang,source:isHome?'home':'studio',setLabel}})
-    if(window.dispatchEvent(event))show()
+    if(!dialog.open&&request('request',{providers}))show()
   }
   dialog.addEventListener('click',event=>{
-    // The studio has its own delegated order actions.
     event.stopPropagation()
+    if(event.target.closest('a')){dialog.close();return}
     const choice=event.target.closest('button')
     if(!choice)return
+    const provider=lookup(choice.dataset.provider)
+    if(provider){
+      if(request('select',{providerId:provider.id,providerName:provider.name}))profiles(provider)
+      else dialog.close()
+      return
+    }
+    if(choice.dataset.act==='back'){show(selected.id);return}
+    dialog.close()
+    if(choice.dataset.act==='close')return
+    if(choice.dataset.act==='logout'&&!request('disconnect',{providerId:recent()?.id||null}))return
     const before=demoStore.snapshot().active
     const next=choice.dataset.wallet||null
-    dialog.close()
-    if(choice.dataset.act==='close'||next===before)return
+    if(next&&selected){
+      try{sessionStorage.setItem(recentKey,selected.id)}catch{/* Optional recent-provider hint. */}
+    }
+    if(next===before)return
     demoStore.select(next)
     setLabel(next)
-    window.dispatchEvent(new CustomEvent('madax:demo-wallet-changed',{detail:{before,active:next}}))
+    window.dispatchEvent(new CustomEvent('madax:demo-wallet-changed',{detail:{before,active:next,providerId:next?selected.id:null}}))
   })
   window.addEventListener('pagehide',()=>dialog.close())
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
-  window.MadaxWalletEntry=Object.freeze({open,setLabel})
+  window.MadaxWalletEntry=Object.freeze({open,setLabel,providers})
   if(isHome)button.addEventListener('click',open)
   setLabel(demoStore.snapshot().active)
 })()

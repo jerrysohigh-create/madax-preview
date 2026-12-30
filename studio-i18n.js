@@ -13,7 +13,18 @@ sandbox|本地演示 · 无真实转账，记录仅限当前标签页。|本機�
 walletAction|连接钱包|連接錢包|Connect Wallet
 connect|模拟连接|模擬連接|Try wallet
 pick|选择模拟钱包|選擇模擬錢包|Choose a demo wallet
-pickInfo|预览 WalletConnect 连接后的界面。仅使用虚构身份，无需签名或输入助记词。|預覽 WalletConnect 連接後的介面。僅使用虛構身分，無須簽名或輸入助記詞。|Preview a WalletConnect session with fictional profiles. No signature or recovery phrase is needed.
+pickInfo|仅模拟体验，不会打开钱包或请求签名。|僅供模擬，不會開啟錢包或要求簽署。|Demo only. No wallet launch or signature request.
+available|选择钱包|選擇錢包|Choose a wallet
+recent|最近使用|最近使用|Recent
+aboutWallet|钱包有什么用？|錢包有什麼用途？|What is a wallet?
+identityTitle|用地址识别身份|用地址識別身分|Your digital identity
+identityHelp|钱包可以管理地址，并由你确认是否向应用证明地址的控制权。|錢包可以管理地址，由你決定是否向應用程式證明地址的控制權。|A wallet manages addresses. You decide whether to prove control of an address to an app.
+controlTitle|连接与转账分开|連接與轉帳分開|You stay in control
+controlHelp|本页只展示连接流程。不会转账，也不需要输入助记词、私钥或密码。|本頁僅展示連接流程。不會轉帳，也不需要輸入助記詞、私鑰或密碼。|This preview never transfers funds or asks for a recovery phrase, private key or password.
+demoAccount|选择模拟身份|選擇模擬身分|Choose a demo profile
+profileHelp|身份仅在当前标签页使用。选择同一身份会保留之前的模拟订单。|身分僅在目前分頁使用。選擇同一身分會保留先前的模擬訂單。|Profiles stay in this tab. Selecting the same profile keeps its demo orders.
+backWallet|返回钱包列表|返回錢包清單|Back to wallets
+demoOnly|模拟体验|模擬體驗|Demo only
 switch|切换钱包|切換錢包|Switch wallet
 disconnect|断开连接|中斷連接|Disconnect
 current|当前|目前|Active
