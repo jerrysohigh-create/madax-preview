@@ -24,7 +24,7 @@ function updateNav(){
   current=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.36).at(-1)?.id||'top'
   if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)current='docs'
   links.forEach(a=>{
-    const match=a.hash==='#'+current
+    const match=a.hash==='#'+(current==='risk'?'faq':current)
     a.classList.toggle('active',match)
     match?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')
   })
@@ -61,7 +61,11 @@ for(const a of $$('#languages a')) {
     const query=new URLSearchParams()
     if(offline)query.set('demo','offline')
     if(scenario)query.set('bill',scenario)
-    a.href=base+(query.size?'?'+query:'')+'#'+current
+    const anchor=['#risk','#roadmap','#faq','#docs'].find(hash=>{
+      const box=$(hash).getBoundingClientRect()
+      return box.top<=innerHeight*.45 && box.bottom>innerHeight*.2
+    })
+    a.href=base+(query.size?'?'+query:'')+(anchor||'#'+current)
   }
   a.addEventListener('click',sync)
   a.addEventListener('focus',sync)

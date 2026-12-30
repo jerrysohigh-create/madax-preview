@@ -5,6 +5,7 @@ const studioLocales = {
   en: { home:'en.html', suffix:'EN', column:3 }
 }
 const studioCopy = `
+risk|风险与使用须知|風險與使用須知|Risks and limitations
 home|返回官网|返回官網|Back to site
 demo|节点演示|節點示範|Node demo
 account|个人中心|個人中心|My account

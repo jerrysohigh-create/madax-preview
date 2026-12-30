@@ -1,26 +1,27 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>MADAX 馬達 AI · 去中心化 AI 算力網路</title><meta name="description" content="馬達 AI 探索如何讓獨立節點協作完成 AI 任務。從節點登記到任務接替，在示範中瞭解算力如何分配。"><meta name="theme-color" content="#101b24">
 <link rel="alternate" hreflang="zh-Hans" href="index.html"><link rel="alternate" hreflang="zh-Hant" href="zh-tw.html"><link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="assets/Mada-Orange.svg"><link rel="preload" href="assets/space.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="resources.css"><script src="site.js" defer></script><script defer src="resources.js"></script></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="assets/Mada-AI-Dark.svg" alt="Mada AI" width="1758" height="329"></a>
-<nav aria-label="主選單" id="navigation"><a href="#top">首頁</a><a href="#network">算力網路</a><a href="#apps">核心產品</a><a href="#node">節點機制</a><a href="#faq">常見問題</a><a class="onlysmall" href="#docs">示範說明</a></nav>
+<nav aria-label="主選單" id="navigation"><a href="#top">首頁</a><a href="#network">算力網路</a><a href="#apps">核心產品</a><a href="#node">節點機制</a><a href="#roadmap">路線圖</a><a href="#faq">常見問題</a><a class="onlysmall" href="#docs">資料中心</a></nav>
 <div class="tools"><div class="langs"><button aria-label="切換語言 · 繁體中文" aria-expanded="false" aria-controls="languages" id="language"><svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M2.5 12h19M12 2.5c-5.5 4-5.5 15 0 19 5.5-4 5.5-15 0-19"/></svg><span>繁體中文</span><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div id="languages" hidden><a lang="zh-Hans" hreflang="zh-Hans"  href="index.html">简体中文</a><a lang="zh-Hant" hreflang="zh-Hant" aria-current="true" href="zh-tw.html">繁體中文</a><a lang="en" hreflang="en"  href="en.html">English</a></div></div>
-<a href="#docs" class="resource"><svg class="icon folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V5h8l2.5 3H22v11zM2 10h20"/></svg>示範說明</a>
+<a href="#docs" class="resource"><svg class="icon folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V5h8l2.5 3H22v11zM2 10h20"/></svg>資料中心</a>
 <button class="onlysmall" id="toggle" aria-controls="navigation" aria-expanded="false" aria-label="主選單"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div></div></header>
 <main id="main">
 <section id="top" class="hero"><div class="wrap stage">
 <div class="visual" aria-hidden="true"><canvas></canvas><img class="mark" src="assets/M.svg" width="840" height="925" alt="" fetchpriority="high"></div>
 <div class="intro"><span class="label">介面預覽 · 模擬資料</span><h1><span>MADAX</span>去中心化 AI 算力網路</h1>
-<p>馬達 AI 探索如何讓獨立節點協作完成 AI 任務。從節點登記到任務接替，在示範中瞭解算力如何分配。</p><div class="actions"><a class="action" href="studio.html?lang=zh-Hant">節點示範</a><a class="action outline" href="#network">查看算力示範</a></div></div>
+<p>馬達 AI 探索如何讓獨立節點協作完成 AI 任務。從節點登記到任務接替，在示範中瞭解算力如何分配。</p><div class="actions"><a class="action" href="studio.html?lang=zh-Hant">節點示範</a><a class="action outline" href="#network">算力示範</a></div></div>
 <button class="motion" aria-label="暫停動畫" data-play="播放動畫" data-pause="暫停動畫"><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg></button></div>
 <div class="band"><dl aria-label="提案要點" class="wrap metrics"><div><svg class="icon node" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.6 4.5l9 5v5"/></svg><dt>首期節點上限</dt><dd>3,000</dd></div><div><svg class="icon stack" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><dt>每份節點計價</dt><dd>10,000 <small>MHA</small></dd></div><div><svg class="icon token" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M6 15l3-6h1l-2.5 6M10.5 15l3-6h1L12 15m3 0 1.7-3 1 3z"/></svg><dt>應用結算代幣</dt><dd>MADAX</dd></div><div><svg class="icon pair" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a6 6 0 1 1 0 8M12 8a6 6 0 1 0 0 8M10.5 12h3"/></svg><dt>擬議交易對</dt><dd>MADAX/MHA</dd></div></dl></div></section>
 <section class="wrap block split" id="network"><div><span class="label">算力網路</span><h2>一個節點離線，任務如何繼續？</h2><p>以一堂 30 分鐘的課為例。教師把影片分成三段，交給不同的節點產生字幕。試著讓其中一個節點離線，看看誰能接手。</p>
 <button class="action ink" id="simulate"><svg class="icon reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 .6 6"/></svg><span>模擬節點離線</span></button></div>
-<div class="job"><h3>字幕任務示範</h3><table><thead><tr><th>課程片段</th><th>處理節點</th><th>任務狀態</th></tr></thead><tbody>
+<div class="job"><h3>字幕任務示範</h3><table><thead><tr><th>課程片段</th><th>處理節點</th><th>頁面狀態</th></tr></thead><tbody>
 <tr><td>00:00 – 10:00</td><td><svg class="icon node" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.6 4.5l9 5v5"/></svg><b>A</b></td><td>已驗收</td></tr><tr><td>10:00 – 20:00</td><td><svg class="icon node" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.6 4.5l9 5v5"/></svg><b>B</b></td><td>處理中</td></tr><tr><td>20:00 – 30:00</td><td><svg class="icon node" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.6 4.5l9 5v5"/></svg><b>C</b></td><td>已驗收</td></tr></tbody></table><p aria-live="polite">老師只授權節點處理影片片段，學生筆記留在本機。</p></div>
 </section>
 <section id="apps" class="dark"><div class="wrap block"><span class="label">核心產品</span><h2>一堂課，三項獨立交付</h2><p class="lead">同一堂課製作一種語言的字幕，教師可以分別購買算力、術語庫授權與人工複核。每項服務獨立驗收。</p>
@@ -30,7 +31,34 @@
 <section id="node" class="wrap block split"><div><span class="label">MADAX Node</span><h2>誰可以提供算力？</h2><p>首期提案上限為 3,000 份，每份按 10,000 MHA 計價。示範用模擬報價換算 USDT，不涉及真實資產。</p><h3>裝置准入</h3><p>營運者登記裝置、支援的模型與可用時段。裝置通過範例測試後，才能接收對應任務。</p><h3>算力挖礦</h3><p>依實測效能、上線時段與驗收紀錄計算貢獻。購買節點不保證訂單、固定產量或收益。</p><a class="action ink" href="studio.html?lang=zh-Hant"><svg class="icon node" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.6 4.5l9 5v5"/></svg>節點示範</a></div>
 <img class="pass" src="assets/node-TC.svg" loading="lazy" alt="社群節點樣卡" width="856" height="540"></section>
 <section class="roles"><div class="wrap block"><h2>MHA 和 MADAX 如何分工？</h2><div class="split"><article><strong>MHA</strong><h3>預約算力與履約保障</h3><p>直播課需要在指定時段保留算力。學校可用 MHA 預約容量，營運者另行提交履約保證金。到期是否續約，由學校依服務表現決定。</p></article><article><strong>MADAX</strong><h3>跨節點任務結算</h3><p>社群可為小語種工具設立獨立的 MADAX 預算。開發者交付工具並通過驗收後，可用所得 MADAX 使用其他節點的服務。</p></article></div></div></section>
-<section id="faq" class="wrap block split"><h2>常見問題</h2><div><details><summary>MADAX 由誰發行？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>MHA 社群擬獨立發行 MadaX，代號 MADAX，中文簡稱馬達幣。MAGNE.AI 和 MAGICALHASH 均非發行方。</p></details><details><summary>為什麼不直接用 MHA 結算所有任務？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>向單一節點下單可以直接使用 MHA。引入 MADAX 的目的是將跨團隊試驗預算與節點維護資金分開。試點仍須比較兩種結算流程，驗證是否確實降低了協作成本。</p></details><details><summary>節點售完後，MHA 的需求從哪裡來？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>若 3,000 個節點全部售出，合計 3,000 萬 MHA 是一次性購買款。後續使用取決於客戶是否持續預約算力、主動續約，以及營運者是否需要提供履約保證金。任務量增加不保證新增市場買入。</p></details><details><summary>MADAX/MHA 交易對能消除賣壓嗎？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>不能。擬議的去中心化交易對允許雙向兌換，收到 MHA 的持有人仍可賣出。範例中銷毀的只有 MADAX。交易深度、價格和兌換成本都有不確定性。</p></details><details><summary>專案目前處於什麼階段？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>目前為白皮書 v0.5 社群討論階段，首期擬驗證字幕產生、文件處理與知識檢索等任務。本站不提供認購、轉帳或錢包連接功能。</p></details></div></section>
-<section id="docs" class="dark"><div class="wrap block"><h2>示範說明</h2><p class="lead">在節點示範中選擇虛構錢包，體驗綁定、訂單預覽與狀態查詢。所有資料僅保留在目前瀏覽器工作階段，無真實交易。</p></div></section>
-</main><footer class="dark"><div class="wrap"><a href="#top" class="brand"><img src="assets/Mada-AI-Dark.svg" alt="Mada AI" width="1758" height="329"></a><p>專案處於提案階段，產品功能、節點規則與結算參數均待試點驗證。</p></div></footer>
+<section id="roadmap" class="dark"><div class="wrap block">
+    <span class="label">路線圖</span><h2>從節點登記到任務協作</h2><p class="road-intro">目前可體驗的是介面原型。後續階段取決於測試及評審結果，尚未確定開放時間。</p>
+    <ol class="milestones"><li >
+    <div class="phase">01<span>已有初稿</span></div>
+    <h3>社群提案</h3><p>整理 MHA 與 MADAX 的分工，釐清裝置准入和任務驗收需要驗證的問題。</p>
+    </li><li aria-current="step">
+    <div class="phase">02<span>目前階段</span></div>
+    <h3>互動原型</h3><p>用模擬身分體驗節點登記、訂單確認與紀錄查詢，核對不同語言和裝置上的操作。</p>
+    <a href="studio.html?lang=zh-Hant">節點示範 →</a></li><li >
+    <div class="phase">03<span>待驗證</span></div>
+    <h3>測試網整合</h3><p>規劃在隔離環境中核對頁面、測試合約和後台紀錄，驗證異常處理與對帳結果。</p>
+    </li><li >
+    <div class="phase">04<span>規劃中</span></div>
+    <h3>應用試點</h3><p>擬從字幕生成等小型任務開始，觀察完成品質、交付時間和節點接替表現。</p>
+    </li></ol>
+  </div></section>
+  <section id="faq" class="wrap block split">
+    <div><h2>常見問題</h2><a class="risk-link" href="#risk">風險與使用須知 ↓</a></div>
+    <div><div class="query"><input type="search" autocomplete="off" id="query" aria-label="搜尋問題或關鍵字" placeholder="搜尋問題或關鍵字"><button id="clear" hidden>清除</button></div>
+    <p id="no-result" role="status" hidden>找不到相關問題，請換個關鍵字。</p>
+    <details><summary>專案目前處於什麼階段？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>目前為白皮書 v0.5 社群討論階段，首期擬驗證字幕產生、文件處理與知識檢索等任務。本站不提供認購、轉帳或錢包連接功能。</p></details><details><summary>需要安裝錢包或簽名嗎？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>不需要。點選「模擬連接」，從兩個虛構身分中選擇一個即可。首次確認的推薦關係在本次工作階段內無法修改。</p></details><details><summary>模擬失敗後會扣減名額嗎？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>確認中會暫時占用名額。失敗或取消後名額會恢復，只有模擬成功的訂單計入個人中心的累計數。</p></details><details><summary>為什麼看不到剛才的訂單？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>請在原分頁選擇剛才使用的模擬錢包，進入個人中心並切換到「全部狀態」。不同身分的訂單分開顯示。</p></details><details><summary>MADAX 由誰發行？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>MHA 社群擬獨立發行 MadaX，代號 MADAX，中文簡稱馬達幣。MAGNE.AI 和 MAGICALHASH 均非發行方。</p></details><details><summary>為什麼不直接用 MHA 結算所有任務？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>向單一節點下單可以直接使用 MHA。引入 MADAX 的目的是將跨團隊試驗預算與節點維護資金分開。試點仍須比較兩種結算流程，驗證是否確實降低了協作成本。</p></details><details><summary>節點售完後，MHA 的需求從哪裡來？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>若 3,000 個節點全部售出，合計 3,000 萬 MHA 是一次性購買款。後續使用取決於客戶是否持續預約算力、主動續約，以及營運者是否需要提供履約保證金。任務量增加不保證新增市場買入。</p></details><details><summary>MADAX/MHA 交易對能消除賣壓嗎？<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>不能。擬議的去中心化交易對允許雙向兌換，收到 MHA 的持有人仍可賣出。範例中銷毀的只有 MADAX。交易深度、價格和兌換成本都有不確定性。</p></details></div>
+  </section>
+  <section id="risk"><div class="wrap"><h2>風險與使用須知</h2>
+    <div class="risk-columns"><div><h3>模擬身分</h3><p>本站僅使用虛構錢包。請勿輸入助記詞、私鑰或驗證碼，也不要依示範內容轉帳。</p></div><div><h3>金額與權益</h3><p>範例匯率、資金池分配及結算數字僅供示範。模擬訂單不產生節點權益、代幣或收益，也不構成投資建議。</p></div><div><h3>紀錄與隱私</h3><p>模擬身分與訂單儲存在目前分頁的工作階段中，不上傳至業務後台。清除瀏覽器工作階段可能遺失紀錄。請勿填寫真實個人資料。</p></div></div>
+  </div></section>
+  <section id="docs" class="dark"><div class="wrap block">
+    <span class="label">使用指南</span><h2>資料中心</h2><div class="guide-list"><a href="studio.html?lang=zh-Hant"><svg class="icon node" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.6 4.5l9 5v5"/></svg><div><strong>體驗節點登記</strong><p>選擇份數，用虛構身分查看訂單預覽。</p></div><span aria-hidden="true">↗</span></a><a href="studio.html?lang=zh-Hant#account"><svg class="icon file" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v13H3zM12 16v5M7 21h10M7 12v-2m5 2V6m5 6V8"/></svg><div><strong>查看訂單紀錄</strong><p>用同一個模擬身分查看訂單並篩選狀態。</p></div><span aria-hidden="true">↗</span></a><a href="#risk"><svg class="icon doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 2.5V8h5M8.5 12h7m-7 4h5"/></svg><div><strong>瞭解使用限制</strong><p>查看範例參數、紀錄儲存與隱私說明。</p></div><span aria-hidden="true">↗</span></a></div>
+    <p class="fineprint">公開預覽僅提供線上指南，未開放專案文件下載。</p>
+  </div></section>
+</main><footer class="dark"><div class="wrap"><a href="#top" class="brand"><img src="assets/Mada-AI-Dark.svg" alt="Mada AI" width="1758" height="329"></a><p>專案處於提案階段，產品功能、節點規則與結算參數均待試點驗證。</p><div class="foot-links"><a href="#risk">風險與使用須知</a><a href="status.html?lang=zh-Hant">異常頁面範例</a></div></div></footer>
 <script type="application/json" id="text">{"normal":"模擬節點離線","reset":"重設示範","processing":"處理中","moved":"已接手","wait":"老師只授權節點處理影片片段，學生筆記留在本機。","fail":"節點 B 離線。符合授權的 D 從上次進度繼續，不重複收費。沒有合適節點時，任務暫停並通知教師。","detail1":"字幕 6、詞庫授權 20、複核報告 4，三項均通過驗收。","detail2":"字幕未通過，退回 6 MADAX。詞庫授權與複核報告已獨立驗收。","detail3":"沿用術語庫授權，教師自行複核，這次只需支付字幕費用。"}</script></body></html>

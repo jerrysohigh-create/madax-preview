@@ -32,6 +32,8 @@ $('#language').onchange=e=>{
 }
 $('#home').href=$('#return').href=cfg.home
 $('#return').textContent='← '+t.home
+$('#risk-return').href=cfg.home+'#risk'
+$('#risk-return').textContent=t.risk
 function popup(title,body){
   dialog.innerHTML=`<div class="dialogHead"><span>MADAX　 /　 DEMO</span><button aria-label="${t.close}" data-act="close">×</button></div>
     <h2 id="dialogTitle">${title}</h2>${body}`
