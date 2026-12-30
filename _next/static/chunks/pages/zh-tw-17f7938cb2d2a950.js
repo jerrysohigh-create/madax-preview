@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[868],{700:(_,u,e)=>{(window.__NEXT_P=window.__NEXT_P||[]).push(["/zh-tw",function(){return e(2192)}])},2192:(_,u,e)=>{"use strict";e.r(u),e.d(u,{__N_SSG:()=>s,default:()=>n.A});var n=e(9245),s=!0}},_=>{_.O(0,[245,636,593,792],()=>_(_.s=700)),_N_E=_.O()}]);

@@ -98,3 +98,4 @@
   .system footer div{gap:6px}
 }
 @media(max-width:980px){#toggle{margin-right:0}}
+#__next{display:contents}
